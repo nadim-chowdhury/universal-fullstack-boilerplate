@@ -1,135 +1,243 @@
-# Turborepo starter
+# Universal Fullstack Boilerplate
 
-This Turborepo starter is maintained by the Turborepo core team.
+A production-ready, enterprise-grade monorepo boilerplate featuring **Next.js 15**, **NestJS 11**, **PostgreSQL**, **Prisma 6**, and comprehensive tooling for building scalable fullstack applications.
 
-## Using this example
+![TypeScript](https://img.shields.io/badge/TypeScript-5.9-blue)
+![Next.js](https://img.shields.io/badge/Next.js-15-black)
+![NestJS](https://img.shields.io/badge/NestJS-11-red)
+![Prisma](https://img.shields.io/badge/Prisma-6-2D3748)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-17-316192)
 
-Run the following command:
+## 🚀 Features
 
-```sh
-npx create-turbo@latest
-```
+### Frontend (apps/web)
 
-## What's inside?
+- ⚡ **Next.js 15** with App Router
+- 🎨 **Tailwind CSS v4** for styling
+- 🔄 **Redux Toolkit** + RTK Query for state management
+- 🎭 **Framer Motion** for animations
+- 📝 **React Hook Form** + Zod for form validation
+- 🔐 Protected routes with RBAC
 
-This Turborepo includes the following packages/apps:
+### Backend (apps/api)
 
-### Apps and Packages
+- 🏗️ **NestJS 11** with DDD architecture
+- 🔑 **JWT Authentication** with refresh tokens
+- 👥 **RBAC** (Role-Based Access Control)
+- 📚 **Swagger/OpenAPI** documentation
+- 🛡️ Security: Helmet, CORS, Rate Limiting
+- 📊 **Winston** logging
+- ❤️ Health checks (database, memory, disk)
 
-- `docs`: a [Next.js](https://nextjs.org/) app
-- `web`: another [Next.js](https://nextjs.org/) app
-- `@repo/ui`: a stub React component library shared by both `web` and `docs` applications
-- `@repo/eslint-config`: `eslint` configurations (includes `eslint-config-next` and `eslint-config-prettier`)
-- `@repo/typescript-config`: `tsconfig.json`s used throughout the monorepo
+### Shared Packages
 
-Each package/app is 100% [TypeScript](https://www.typescriptlang.org/).
+- 📦 **@repo/validators** - Shared Zod schemas
+- 🗄️ **@repo/database** - Prisma schema & client
+- 🎯 **@repo/ui** - Shared UI components
+- ⚙️ **@repo/typescript-config** - Shared TS configs
+- 📏 **@repo/eslint-config** - Shared ESLint configs
 
-### Utilities
+### DevOps
 
-This Turborepo has some additional tools already setup for you:
+- 🐳 **Docker Compose** for local development
+- 🔄 **GitHub Actions** CI/CD pipeline
+- 📊 **Turborepo** for monorepo management
 
-- [TypeScript](https://www.typescriptlang.org/) for static type checking
-- [ESLint](https://eslint.org/) for code linting
-- [Prettier](https://prettier.io) for code formatting
-
-### Build
-
-To build all apps and packages, run the following command:
-
-```
-cd my-turborepo
-
-# With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended)
-turbo build
-
-# Without [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation), use your package manager
-npx turbo build
-yarn dlx turbo build
-pnpm exec turbo build
-```
-
-You can build a specific package by using a [filter](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters):
+## 📁 Project Structure
 
 ```
-# With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended)
-turbo build --filter=docs
-
-# Without [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation), use your package manager
-npx turbo build --filter=docs
-yarn exec turbo build --filter=docs
-pnpm exec turbo build --filter=docs
+├── apps/
+│   ├── web/                  # Next.js frontend
+│   │   ├── app/
+│   │   │   ├── (auth)/       # Auth pages (login, register)
+│   │   │   ├── (dashboard)/  # Protected dashboard
+│   │   │   └── ...
+│   │   ├── components/
+│   │   └── lib/store/        # Redux store
+│   │
+│   └── api/                  # NestJS backend
+│       └── src/
+│           ├── modules/
+│           │   ├── auth/     # Authentication
+│           │   ├── users/    # User management
+│           │   └── health/   # Health checks
+│           └── common/       # Guards, decorators, filters
+│
+├── packages/
+│   ├── database/             # Prisma schema
+│   ├── validators/           # Zod schemas
+│   ├── ui/                   # UI components
+│   └── ...
+│
+├── docker-compose.yml
+└── turbo.json
 ```
 
-### Develop
+## 🛠️ Getting Started
 
-To develop all apps and packages, run the following command:
+### Prerequisites
 
+- Node.js >= 20
+- Docker & Docker Compose
+- npm (or pnpm/yarn)
+
+### Installation
+
+1. **Clone the repository**
+
+   ```bash
+   git clone <repository-url>
+   cd universal-fullstack-boilerplate
+   ```
+
+2. **Install dependencies**
+
+   ```bash
+   npm install
+   ```
+
+3. **Set up environment variables**
+
+   ```bash
+   cp .env.example .env
+   ```
+
+4. **Start Docker services (PostgreSQL + Redis)**
+
+   ```bash
+   npm run docker:up
+   ```
+
+5. **Push database schema**
+
+   ```bash
+   npm run db:push
+   ```
+
+6. **Seed the database (optional)**
+
+   ```bash
+   npm run db:seed
+   ```
+
+7. **Start development servers**
+   ```bash
+   npm run dev
+   ```
+
+### Access Points
+
+| Service       | URL                              |
+| ------------- | -------------------------------- |
+| Frontend      | http://localhost:3000            |
+| API           | http://localhost:4000/api        |
+| Swagger Docs  | http://localhost:4000/api/docs   |
+| Health Check  | http://localhost:4000/api/health |
+| Prisma Studio | http://localhost:5555            |
+| pgAdmin       | http://localhost:5050            |
+
+## 📝 Available Scripts
+
+| Script                | Description                        |
+| --------------------- | ---------------------------------- |
+| `npm run dev`         | Start all apps in development mode |
+| `npm run dev:web`     | Start only the frontend            |
+| `npm run dev:api`     | Start only the backend             |
+| `npm run build`       | Build all apps                     |
+| `npm run lint`        | Lint all packages                  |
+| `npm run db:push`     | Push Prisma schema to database     |
+| `npm run db:migrate`  | Run Prisma migrations              |
+| `npm run db:seed`     | Seed the database                  |
+| `npm run db:studio`   | Open Prisma Studio                 |
+| `npm run docker:up`   | Start Docker services              |
+| `npm run docker:down` | Stop Docker services               |
+
+## 🔐 Default Users (after seeding)
+
+| Email             | Password  | Role  |
+| ----------------- | --------- | ----- |
+| admin@example.com | Admin@123 | ADMIN |
+| user@example.com  | User@123  | USER  |
+
+## 🏗️ Architecture
+
+### Authentication Flow
+
+1. User registers/logs in → receives access + refresh tokens
+2. Access token is used for API requests (15min expiry)
+3. Refresh token is used to get new access token (7d expiry)
+4. Protected routes check authentication via ProtectedRoute HOC
+
+### RBAC Implementation
+
+- Roles: `ADMIN`, `USER`, `GUEST`
+- Backend: `@Roles()` decorator + `RolesGuard`
+- Frontend: `<ProtectedRoute requiredRoles={['ADMIN']}>`
+
+### Type Safety
+
+- Shared Zod schemas in `@repo/validators`
+- NestJS DTOs use class-validator (mirroring Zod)
+- React Hook Form uses zodResolver for validation
+- Prisma types exported from `@repo/database`
+
+## 📚 API Documentation
+
+Access Swagger documentation at `http://localhost:4000/api/docs`
+
+### Key Endpoints
+
+| Endpoint             | Method | Description            |
+| -------------------- | ------ | ---------------------- |
+| `/api/auth/register` | POST   | Register new user      |
+| `/api/auth/login`    | POST   | Login user             |
+| `/api/auth/refresh`  | POST   | Refresh access token   |
+| `/api/auth/logout`   | POST   | Logout user            |
+| `/api/auth/me`       | GET    | Get current user       |
+| `/api/users`         | GET    | List users (Admin)     |
+| `/api/users/:id`     | GET    | Get user by ID (Admin) |
+| `/api/health`        | GET    | Health check           |
+
+## 🐳 Docker
+
+### Development
+
+```bash
+# Start services
+npm run docker:up
+
+# View logs
+npm run docker:logs
+
+# Stop services
+npm run docker:down
 ```
-cd my-turborepo
 
-# With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended)
-turbo dev
+### With pgAdmin (optional)
 
-# Without [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation), use your package manager
-npx turbo dev
-yarn exec turbo dev
-pnpm exec turbo dev
+```bash
+docker compose --profile tools up -d
 ```
 
-You can develop a specific package by using a [filter](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters):
+## 🚀 Deployment
 
-```
-# With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended)
-turbo dev --filter=web
+### Environment Variables
 
-# Without [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation), use your package manager
-npx turbo dev --filter=web
-yarn exec turbo dev --filter=web
-pnpm exec turbo dev --filter=web
-```
+Ensure these are set in production:
 
-### Remote Caching
-
-> [!TIP]
-> Vercel Remote Cache is free for all plans. Get started today at [vercel.com](https://vercel.com/signup?/signup?utm_source=remote-cache-sdk&utm_campaign=free_remote_cache).
-
-Turborepo can use a technique known as [Remote Caching](https://turborepo.dev/docs/core-concepts/remote-caching) to share cache artifacts across machines, enabling you to share build caches with your team and CI/CD pipelines.
-
-By default, Turborepo will cache locally. To enable Remote Caching you will need an account with Vercel. If you don't have an account you can [create one](https://vercel.com/signup?utm_source=turborepo-examples), then enter the following commands:
-
-```
-cd my-turborepo
-
-# With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended)
-turbo login
-
-# Without [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation), use your package manager
-npx turbo login
-yarn exec turbo login
-pnpm exec turbo login
+```env
+DATABASE_URL=postgresql://...
+JWT_SECRET=<secure-random-string>
+JWT_REFRESH_SECRET=<secure-random-string>
+AUTH_SECRET=<secure-random-string>
+CORS_ORIGIN=https://your-frontend-domain.com
+NODE_ENV=production
 ```
 
-This will authenticate the Turborepo CLI with your [Vercel account](https://vercel.com/docs/concepts/personal-accounts/overview).
+## 📄 License
 
-Next, you can link your Turborepo to your Remote Cache by running the following command from the root of your Turborepo:
+MIT License - feel free to use this boilerplate for your projects!
 
-```
-# With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended)
-turbo link
+---
 
-# Without [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation), use your package manager
-npx turbo link
-yarn exec turbo link
-pnpm exec turbo link
-```
-
-## Useful Links
-
-Learn more about the power of Turborepo:
-
-- [Tasks](https://turborepo.dev/docs/crafting-your-repository/running-tasks)
-- [Caching](https://turborepo.dev/docs/crafting-your-repository/caching)
-- [Remote Caching](https://turborepo.dev/docs/core-concepts/remote-caching)
-- [Filtering](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters)
-- [Configuration Options](https://turborepo.dev/docs/reference/configuration)
-- [CLI Usage](https://turborepo.dev/docs/reference/command-line-reference)
+Built with ❤️ using Turborepo, Next.js, NestJS, and Prisma
